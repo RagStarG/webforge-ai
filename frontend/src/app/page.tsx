@@ -122,7 +122,7 @@ export default function LandingPage(): React.JSX.Element {
           pricing={{
             kicker: "Pricing",
             title: "Start free with BYOK or scale with managed credits.",
-            annualDiscount: 20,
+            annualDiscount: 0.2,
             estimator: { included: 2000, per1k: 4, max: 50000 },
             plans: [
               {
