@@ -12,6 +12,18 @@ from app.schemas.catalog import ComponentCreate, ProviderUsageItem, UsageAnalyti
 
 SEED_TEMPLATES = [
     {
+        "slug": "8b-strade-sneaker-store",
+        "name": "Strade Sneaker Store (HTML/CSS/JS)",
+        "category": "E-Commerce",
+        "source": "8B Template (MIT)",
+        "source_url": "https://8bsite.github.io/sneaker-store-website-template/",
+        "description": "Single-file HTML/CSS/JS sneaker & streetwear drop store with CSS scroll-driven animations, priced lookbook rail, repair bench cards, two store locations, run club lanes, and FAQ.",
+        "framework": "html-css-js",
+        "tech_stack": ["HTML5", "Vanilla CSS", "Scroll Motion", "Vanilla JS"],
+        "prompt_blueprint": "Create a sneaker and streetwear drop store website in pure HTML5, CSS, and JavaScript using a pale green ground (#f4f7ec), near-black ink (#121411), and lime accent (#c6ef4e), featuring a hero product drop, sideways lookbook rail, repair service steps, two store cards with hours, run club pace lanes, and native FAQ accordions.",
+        "is_free": True,
+    },
+    {
         "slug": "21st-ai-voice-agent-saas",
         "name": "AI Voice Agent SaaS Landing",
         "category": "SaaS",

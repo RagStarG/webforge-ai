@@ -37,6 +37,7 @@ import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { TechKicker } from "@/components/ui/TechCard";
 import { useToast } from "@/components/ui/Toast";
 import { Tooltip } from "@/components/ui/Tooltip";
 import {
@@ -479,6 +480,42 @@ export default function StudioPage(): React.JSX.Element {
     }
   }
 
+  async function handleLoadSneakerTemplate(): Promise<void> {
+    setGenError(null);
+    setSavedProjectId(null);
+    setPrompt(
+      "Edit this Strade Sneaker Store HTML/CSS/JS template for my brand: update the shop name, city, current drop name, price, pair count, sizes, repair terms, two store addresses & hours, and Saturday run club time while preserving the pale green (#f4f7ec), near-black (#121411), lime (#c6ef4e) palette and CSS scroll-driven animations.",
+    );
+    try {
+      const res = await fetch("/templates/sneaker-store.html");
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const html = await res.text();
+      setResult({
+        provider: selectedProvider,
+        model: "template:strade-sneaker-store",
+        content: html,
+        usage: {
+          input_tokens: 0,
+          output_tokens: 0,
+          total_tokens: 0,
+        },
+        latency_ms: 0,
+      });
+      setViewMode("preview");
+      toast.success(
+        "Sneaker Store template loaded",
+        "Previewing Strade Sneaker Store live. Edit prompt to customize with AI or Save as Project.",
+      );
+    } catch {
+      toast.error(
+        "Template load failed",
+        "Could not fetch /templates/sneaker-store.html.",
+      );
+    }
+  }
+
   function handleOpenInNewTab(): void {
     if (!previewHtml) {
       return;
@@ -493,10 +530,8 @@ export default function StudioPage(): React.JSX.Element {
       <div className="space-y-6 pb-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent-primary)]">
-              Live Builder · BYOK Ready
-            </span>
-            <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#FAFAFA]">
+            <TechKicker label="LIVE BUILDER · BYOK READY" />
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#FAFAFA]">
               <TextReveal text="AI Website Studio & Live Preview" />
             </h1>
             <p className="mt-1.5 text-base text-[#A1A1AA]">
@@ -672,6 +707,47 @@ export default function StudioPage(): React.JSX.Element {
                     />
                   </div>
                 ) : null}
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                      Template &amp; Prompt Starters
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void handleLoadSneakerTemplate()}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#c6ef4e]/40 bg-[#c6ef4e]/10 px-2.5 py-1 font-mono text-[11px] font-medium text-[#c6ef4e] transition-colors hover:bg-[#c6ef4e]/20 cursor-pointer"
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      Load Sneaker Store
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      {
+                        label: "Luxury Watch Site",
+                        text: "Create a luxury watch selling company website in HTML, CSS & JS with a hero timepiece showcase, movement specs, collection cards, and boutique footer.",
+                      },
+                      {
+                        label: "SaaS Analytics",
+                        text: "Create a modern dark-mode SaaS analytics website in HTML, CSS & JS with a hero, interactive metrics preview, 3 pricing tiers, and FAQ accordion.",
+                      },
+                      {
+                        label: "Developer Portfolio",
+                        text: "Create a minimalist developer portfolio website in HTML, CSS & JS with selected projects, tech stack grid, and contact form.",
+                      },
+                    ].map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => setPrompt(preset.text)}
+                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] text-[#A1A1AA] transition-colors hover:border-white/[0.2] hover:text-[#FAFAFA] cursor-pointer"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 <Textarea
                   label="Website prompt"
