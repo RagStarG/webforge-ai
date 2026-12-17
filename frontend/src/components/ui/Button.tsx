@@ -25,24 +25,24 @@ export interface ButtonProps
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--accent-primary)] text-[#FAFAFA] hover:brightness-110 border border-white/20 shadow-[0_2px_18px_-4px_var(--glow-primary)]",
+    "bg-gradient-to-r from-[#5f4fb8] to-[#9a8cec] text-[#f8f6ff] hover:brightness-110 border border-[#d6cfff]/30 shadow-[0_4px_22px_-4px_rgba(154,140,236,0.55)]",
   accent:
-    "bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-[#FAFAFA] hover:brightness-110 border border-white/20 shadow-[0_4px_24px_-4px_var(--glow-primary)]",
+    "bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] text-[#0e0c24] font-semibold hover:brightness-105 border border-white/25 shadow-[0_4px_24px_-4px_var(--glow-primary)]",
   secondary:
-    "bg-[var(--bg-elevated)] text-[#FAFAFA] hover:brightness-125 border border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]",
+    "bg-[#1e194d]/85 text-[#f8f6ff] hover:bg-[#2a2468] border border-[#b2a6f6]/20 shadow-[inset_0_1px_0_rgba(235,231,255,0.1)]",
   outline:
-    "bg-transparent text-[#FAFAFA] hover:bg-[var(--bg-elevated)] border border-white/14 hover:border-[var(--accent-primary)]/60",
+    "bg-[#151236]/55 text-[#f8f6ff] hover:bg-[#1e194d]/80 border border-[#b2a6f6]/25 hover:border-[#d6cfff]/50",
   ghost:
-    "bg-transparent text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.06] border border-transparent",
+    "bg-transparent text-[#b8b3d8] hover:text-[#f8f6ff] hover:bg-[#b2a6f6]/[0.08] border border-transparent",
   danger:
     "bg-[#EF4444]/90 text-[#FAFAFA] hover:bg-[#EF4444] border border-[#EF4444]/40 shadow-[0_1px_14px_-4px_rgba(239,68,68,0.45)]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5 rounded-lg",
-  md: "h-10 px-4 text-sm gap-2 rounded-lg",
-  lg: "h-11 px-5 text-sm gap-2.5 rounded-xl",
-  icon: "h-9 w-9 p-0 rounded-lg",
+  sm: "h-8 px-3.5 text-xs gap-1.5 rounded-full",
+  md: "h-10 px-4.5 text-sm gap-2 rounded-full",
+  lg: "h-11 px-5.5 text-sm gap-2.5 rounded-full",
+  icon: "h-9 w-9 p-0 rounded-full",
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

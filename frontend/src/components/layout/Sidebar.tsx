@@ -84,17 +84,17 @@ export function Sidebar({
         href={item.href}
         onClick={onCloseMobile}
         aria-current={isActive ? "page" : undefined}
-        className={`group relative flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+        className={`group relative flex items-center gap-3 rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
           isActive
-            ? "text-[#FAFAFA]"
-            : "text-[#A1A1AA] hover:bg-white/[0.05] hover:text-[#FAFAFA]"
+            ? "text-[#f8f6ff]"
+            : "text-[#b8b3d8] hover:bg-[#b2a6f6]/[0.08] hover:text-[#f8f6ff]"
         } ${isCollapsed ? "justify-center px-2" : ""}`}
       >
         {isActive ? (
           <motion.span
             layoutId={prefersReducedMotion ? undefined : "sidebar-active-bg"}
             transition={{ duration: 0.22, ease: easeOutExpo }}
-            className="absolute inset-0 rounded-xl border border-[var(--accent-primary)]/40 bg-gradient-to-r from-[var(--accent-primary)]/20 to-[var(--accent-secondary)]/10"
+            className="absolute inset-0 rounded-full border border-[#b2a6f6]/40 bg-gradient-to-r from-[#5f4fb8]/45 via-[#9a8cec]/25 to-[#d6cfff]/10 shadow-[0_0_24px_-6px_rgba(154,140,236,0.5)]"
             aria-hidden="true"
           />
         ) : null}
@@ -102,8 +102,8 @@ export function Sidebar({
         <Icon
           className={`relative z-10 h-4 w-4 shrink-0 transition-colors ${
             isActive
-              ? "text-[var(--accent-primary)]"
-              : "text-[#A1A1AA] group-hover:text-[#FAFAFA]"
+              ? "text-[#d6cfff]"
+              : "text-[#8d87c6] group-hover:text-[#f8f6ff]"
           }`}
           aria-hidden="true"
         />
@@ -129,7 +129,7 @@ export function Sidebar({
     >
       {primaryNav.map((item) => renderItem(item, isCollapsed, item.label))}
 
-      <div className="my-2.5 border-t border-white/[0.07]" />
+      <div className="my-2.5 border-t border-[#b2a6f6]/12" />
 
       {platformNav.map((item) => renderItem(item, isCollapsed, item.label))}
     </nav>
@@ -145,9 +145,9 @@ export function Sidebar({
             ? { duration: 0 }
             : { duration: 0.24, ease: easeOutExpo }
         }
-        className="hidden lg:flex shrink-0 flex-col border-r border-white/[0.08] bg-[var(--bg-secondary)]/85 backdrop-blur-xl sticky top-14 h-[calc(100vh-3.5rem)] select-none"
+        className="hidden lg:flex shrink-0 flex-col border-r border-[#b2a6f6]/15 bg-[#110e2d]/72 backdrop-blur-2xl sticky top-14 h-[calc(100vh-3.5rem)] select-none"
       >
-        <div className="border-b border-white/[0.07] px-2.5 py-2.5">
+        <div className="border-b border-[#b2a6f6]/12 px-2.5 py-2.5">
           <Tooltip
             content={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             placement="right"

@@ -9,13 +9,13 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const variantStyles: Record<CardVariant, string> = {
   default:
-    "bg-[var(--bg-secondary)]/80 backdrop-blur-xl border-white/[0.1] shadow-[0_12px_36px_-18px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.06)]",
+    "bg-[#151236]/70 backdrop-blur-2xl border-[#b2a6f6]/16 shadow-[0_14px_40px_-18px_rgba(7,6,26,0.9),inset_0_1px_0_0_rgba(235,231,255,0.08)]",
   elevated:
-    "bg-gradient-to-b from-[var(--bg-elevated)]/95 to-[var(--bg-secondary)]/95 backdrop-blur-xl border-white/[0.13] shadow-[0_20px_50px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.09)]",
+    "bg-gradient-to-b from-[#1e194d]/90 to-[#141132]/92 backdrop-blur-2xl border-[#b2a6f6]/24 shadow-[0_22px_54px_-18px_rgba(7,6,26,0.95),inset_0_1px_0_0_rgba(235,231,255,0.12)]",
   glass:
-    "bg-[var(--bg-secondary)]/65 backdrop-blur-2xl border-white/[0.12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]",
+    "bg-[#191443]/55 backdrop-blur-2xl border-[#b2a6f6]/20 shadow-[inset_0_1px_0_0_rgba(235,231,255,0.1)]",
   interactive:
-    "bg-[var(--bg-secondary)]/80 backdrop-blur-xl border-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] transition-all duration-200 hover:bg-[var(--bg-elevated)]/95 hover:border-[var(--accent-primary)]/50 hover:shadow-[0_14px_40px_-14px_var(--glow-primary)]",
+    "bg-[#151236]/72 backdrop-blur-2xl border-[#b2a6f6]/18 shadow-[inset_0_1px_0_0_rgba(235,231,255,0.08)] transition-all duration-200 hover:bg-[#1e194d]/85 hover:border-[#b2a6f6]/45 hover:shadow-[0_16px_44px_-14px_var(--glow-primary)]",
 };
 
 export function Card({
@@ -29,7 +29,7 @@ export function Card({
 
   return (
     <div
-      className={`rounded-xl border ${variantStyles[resolvedVariant]} ${className}`}
+      className={`rounded-2xl border ${variantStyles[resolvedVariant]} ${className}`}
       {...props}
     >
       {children}

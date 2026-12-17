@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
-:root {
-  /* Primitive Tokens — Framer Studio Default */
-  --wf-obsidian: #000000;
-  --wf-zinc-950: #050507;
-  --wf-zinc-925: #0D0D10;
-  --wf-zinc-900: #141418;
-  --wf-violet-500: #0099FF;
-  --wf-violet-400: #38BDF8;
-  --wf-blue-500: #0070F3;
-  --wf-cyan-500: #8B5CF6;
-  --wf-cyan-400: #A78BFA;
-  --wf-white: #FAFAFA;
-  --wf-zinc-400: #A1A1AA;
-  --wf-zinc-500: #71717A;
+:root,
+:root[data-theme="lilac-meadow"] {
+  /* Primitive Tokens — Lilac Meadow Dusk */
+  --wf-obsidian: #0e0c24;
+  --wf-zinc-950: #07061a;
+  --wf-zinc-925: #151236;
+  --wf-zinc-900: #1e194d;
+  --wf-violet-500: #9a8cec;
+  --wf-violet-400: #b2a6f6;
+  --wf-blue-500: #5f4fb8;
+  --wf-cyan-500: #d6cfff;
+  --wf-cyan-400: #ebe7ff;
+  --wf-white: #f8f6ff;
+  --wf-zinc-400: #b8b3d8;
+  --wf-zinc-500: #8d87c6;
   --wf-green-500: #22C55E;
   --wf-red-500: #EF4444;
   --wf-amber-500: #F59E0B;
@@ -32,10 +33,10 @@
   --text-muted: var(--wf-zinc-500);
   --status-success: var(--wf-green-500);
   --status-error: var(--wf-red-500);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --glow-primary: rgba(0, 153, 255, 0.24);
-  --glow-secondary: rgba(139, 92, 246, 0.16);
+  --border-subtle: rgba(178, 166, 246, 0.14);
+  --border-strong: rgba(214, 207, 255, 0.28);
+  --glow-primary: rgba(154, 140, 236, 0.28);
+  --glow-secondary: rgba(95, 79, 184, 0.22);
 
   /* Standard shadcn / widget token aliases */
   --background: var(--bg-main);
@@ -45,6 +46,19 @@
   --primary: var(--accent-primary);
   --card-foreground: var(--text-primary);
   --border: var(--border-subtle);
+}
+
+:root[data-theme="framer-studio"] {
+  --bg-main: #000000;
+  --bg-secondary: #0D0D10;
+  --bg-elevated: #141418;
+  --accent-primary: #0099FF;
+  --accent-primary-hover: #38BDF8;
+  --accent-secondary: #8B5CF6;
+  --accent-secondary-hover: #A78BFA;
+  --primary: #0099FF;
+  --glow-primary: rgba(0, 153, 255, 0.24);
+  --glow-secondary: rgba(139, 92, 246, 0.16);
 }
 
 :root[data-theme="forge-ember"] {

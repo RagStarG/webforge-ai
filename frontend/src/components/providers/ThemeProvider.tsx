@@ -9,6 +9,7 @@ import React, {
 } from "react";
 
 export type ThemePreset =
+  | "lilac-meadow"
   | "framer-studio"
   | "forge-ember"
   | "cyber-obsidian"
@@ -22,6 +23,11 @@ export interface ThemeOption {
 }
 
 export const THEME_OPTIONS: readonly ThemeOption[] = [
+  {
+    id: "lilac-meadow",
+    label: "Lilac Meadow",
+    swatch: "from-[#9a8cec] to-[#5f4fb8]",
+  },
   {
     id: "framer-studio",
     label: "Framer Studio",
@@ -62,11 +68,12 @@ export function ThemeProvider({
 }: {
   readonly children: React.ReactNode;
 }): React.JSX.Element {
-  const [theme, setThemeState] = useState<ThemePreset>("framer-studio");
+  const [theme, setThemeState] = useState<ThemePreset>("lilac-meadow");
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY) as ThemePreset | null;
     if (
+      saved === "lilac-meadow" ||
       saved === "framer-studio" ||
       saved === "forge-ember" ||
       saved === "cyber-obsidian" ||
@@ -76,7 +83,7 @@ export function ThemeProvider({
       setThemeState(saved);
       document.documentElement.setAttribute("data-theme", saved);
     } else {
-      document.documentElement.setAttribute("data-theme", "framer-studio");
+      document.documentElement.setAttribute("data-theme", "lilac-meadow");
     }
   }, []);
 

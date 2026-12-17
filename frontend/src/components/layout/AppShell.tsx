@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { CursorSpotlight } from "@/components/motion/CursorSpotlight";
+import { LilacDuskBackdrop } from "@/components/motion/LilacDuskBackdrop";
 import { Navbar } from "@/components/layout/Navbar";
 import { Sidebar } from "@/components/layout/Sidebar";
 
@@ -23,21 +24,7 @@ export function AppShell({
   return (
     <div className="relative min-h-screen bg-[var(--bg-main)] text-[var(--text-primary)]">
       <CursorSpotlight />
-      {/* Ambient theme-aware aurora mesh */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      >
-        <div
-          className="absolute -top-40 left-1/4 h-[420px] w-[620px] rounded-full blur-[140px] opacity-65"
-          style={{ background: "var(--glow-primary)" }}
-        />
-        <div
-          className="absolute bottom-0 right-1/6 h-[360px] w-[520px] rounded-full blur-[140px] opacity-55"
-          style={{ background: "var(--glow-secondary)" }}
-        />
-        <div className="absolute inset-0 bg-forge-grid opacity-45" />
-      </div>
+      <LilacDuskBackdrop />
 
       <div className="relative z-10">
         <Navbar onOpenMobileMenu={() => setMobileMenuOpen(true)} />

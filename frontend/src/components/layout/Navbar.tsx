@@ -90,10 +90,10 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps): React.JSX.Element {
   const pageLabel = routeTitles[pathname] ?? "Workspace";
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-white/[0.08] bg-[#09090B]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 h-14 border-b border-[#b2a6f6]/15 bg-[#0e0c24]/72 backdrop-blur-2xl shadow-[0_6px_32px_-16px_rgba(95,79,184,0.45)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2.5 focus:z-50 focus:rounded-lg focus:bg-[#8B5CF6] focus:px-3 focus:py-1.5 focus:text-xs focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2.5 focus:z-50 focus:rounded-full focus:bg-[#5f4fb8] focus:px-3 focus:py-1.5 focus:text-xs focus:font-medium focus:text-white"
       >
         Skip to main content
       </a>
@@ -104,25 +104,25 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps): React.JSX.Element {
             type="button"
             aria-label="Open navigation menu"
             onClick={onOpenMobileMenu}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#111116] text-[#A1A1AA] transition-colors hover:text-[#FAFAFA] lg:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#b2a6f6]/20 bg-[#191443]/80 text-[#b8b3d8] transition-colors hover:text-[#f8f6ff] lg:hidden cursor-pointer"
           >
             <Menu className="h-4 w-4" />
           </button>
 
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#FAFAFA]"
+            className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#f8f6ff]"
           >
             <WebForgeLogo size={28} />
             <span>WebForge AI</span>
           </Link>
 
           <span
-            className="hidden h-4 w-px bg-white/[0.1] sm:inline-block"
+            className="hidden h-4 w-px bg-[#b2a6f6]/20 sm:inline-block"
             aria-hidden="true"
           />
 
-          <span className="hidden text-xs font-medium text-[#A1A1AA] sm:inline-block">
+          <span className="hidden rounded-full border border-[#b2a6f6]/15 bg-[#191443]/60 px-2.5 py-0.5 text-[11px] font-medium text-[#d6cfff] sm:inline-block">
             {pageLabel}
           </span>
         </div>
@@ -134,7 +134,8 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps): React.JSX.Element {
             <Button
               variant="outline"
               size="sm"
-              leftIcon={<Wand2 className="h-3.5 w-3.5 text-[#06B6D4]" />}
+              className="rounded-full border-[#b2a6f6]/25 bg-[#191443]/55 hover:bg-[#25203d]/90"
+              leftIcon={<Wand2 className="h-3.5 w-3.5 text-[#b2a6f6]" />}
             >
               AI Studio
             </Button>
@@ -148,12 +149,12 @@ export function Navbar({ onOpenMobileMenu }: NavbarProps): React.JSX.Element {
             <DropdownMenu
               ariaLabel="Account menu"
               trigger={
-                <span className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-[#18181F] px-3 text-xs font-medium text-[#FAFAFA] transition-colors hover:border-white/20">
-                  <UserIcon className="h-3.5 w-3.5 text-[#8B5CF6]" />
+                <span className="inline-flex h-9 items-center gap-2 rounded-full border border-[#b2a6f6]/25 bg-[#191443]/75 px-3.5 text-xs font-medium text-[#f8f6ff] transition-colors hover:border-[#b2a6f6]/45">
+                  <UserIcon className="h-3.5 w-3.5 text-[#b2a6f6]" />
                   <span className="hidden max-w-[160px] truncate sm:inline">
                     {user.email}
                   </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#A1A1AA]" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[#b8b3d8]" />
                 </span>
               }
               items={[
